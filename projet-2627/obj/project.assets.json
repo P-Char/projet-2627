@@ -1,11 +1,68 @@
 {
   "version": 4,
   "targets": {
-    "net10.0-windows": {}
+    "net10.0-windows": {
+      "HeroAcademy.BusinessLogic/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "HeroAcademy.DataAcess": "1.0.0",
+          "HeroAcademy.Models": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/HeroAcademy.BusinessLogic.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/HeroAcademy.BusinessLogic.dll": {}
+        }
+      },
+      "HeroAcademy.DataAcess/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "HeroAcademy.Models": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/HeroAcademy.DataAcess.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/HeroAcademy.DataAcess.dll": {}
+        }
+      },
+      "HeroAcademy.Models/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/HeroAcademy.Models.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/HeroAcademy.Models.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "HeroAcademy.BusinessLogic/1.0.0": {
+      "type": "project",
+      "path": "../HeroAcademy.BusinessLogic/HeroAcademy.BusinessLogic.csproj",
+      "msbuildProject": "../HeroAcademy.BusinessLogic/HeroAcademy.BusinessLogic.csproj"
+    },
+    "HeroAcademy.DataAcess/1.0.0": {
+      "type": "project",
+      "path": "../HeroAcademy.DataAcess/HeroAcademy.DataAcess.csproj",
+      "msbuildProject": "../HeroAcademy.DataAcess/HeroAcademy.DataAcess.csproj"
+    },
+    "HeroAcademy.Models/1.0.0": {
+      "type": "project",
+      "path": "../HeroAcademy.Models/HeroAcademy.Models.csproj",
+      "msbuildProject": "../HeroAcademy.Models/HeroAcademy.Models.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net10.0-windows": []
+    "net10.0-windows": [
+      "HeroAcademy.BusinessLogic >= 1.0.0",
+      "HeroAcademy.Models >= 1.0.0"
+    ]
   },
   "packageFolders": {
     "C:\\Users\\Charles\\.nuget\\packages\\": {},
@@ -14,9 +71,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\projet-2627.csproj",
-      "projectName": "projet-2627",
-      "projectPath": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\projet-2627.csproj",
+      "projectUniqueName": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.Presentation.csproj",
+      "projectName": "HeroAcademy.Presentation",
+      "projectPath": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.Presentation.csproj",
       "packagesPath": "C:\\Users\\Charles\\.nuget\\packages\\",
       "outputPath": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\obj\\",
       "projectStyle": "PackageReference",
@@ -40,7 +97,14 @@
         "net10.0-windows": {
           "framework": "net10.0-windows7.0",
           "targetAlias": "net10.0-windows",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj": {
+              "projectPath": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj"
+            },
+            "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\HeroAcademy.Models\\HeroAcademy.Models.csproj": {
+              "projectPath": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\HeroAcademy.Models\\HeroAcademy.Models.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
