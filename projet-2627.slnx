@@ -1,7 +1,7 @@
 <Solution>
-  <Project Path="HeroAcademy.BusinessLogic/HeroAcademy.BusinessLogic.csproj" Id="58b46977-ec8e-45d7-b9bc-459953f0bc77" />
-  <Project Path="HeroAcademy.DataAcess/HeroAcademy.DataAcess.csproj" Id="7d957dc8-0498-4f95-9794-b58839a5bfbc" />
-  <Project Path="HeroAcademy.Models/HeroAcademy.Models.csproj" Id="0420ae47-97d4-4d47-9a7a-e48af4ac886c" />
-  <Project Path="HeroAcademy.Tests/HeroAcademy.Tests.csproj" Id="6c6e629f-69cd-456a-89b4-a56a28a14245" />
-  <Project Path="projet-2627/HeroAcademy.Presentation.csproj" />
+  <Project Path="projet-2627/HeroAcademy.BusinessLogic/HeroAcademy.BusinessLogic.csproj" />
+  <Project Path="projet-2627/HeroAcademy.DataAcess/HeroAcademy.DataAcess.csproj" />
+  <Project Path="projet-2627/HeroAcademy.Models/HeroAcademy.Models.csproj" />
+  <Project Path="projet-2627/HeroAcademy.Presentation/HeroAcademy.Presentation.csproj" />
+  <Project Path="projet-2627/HeroAcademy.Tests/HeroAcademy.Tests.csproj" />
 </Solution>

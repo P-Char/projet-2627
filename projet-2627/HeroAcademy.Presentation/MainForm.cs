@@ -79,24 +79,28 @@ namespace projet_2627
         {
             using (var window = new MentorsForm(_academy))
                 window.ShowDialog(this);
+            RefreshPrestige();
         }
 
         private void btnDisciplines_Click(object sender, EventArgs e)
         {
             using (var window = new DisciplinesForm(_academy))
                 window.ShowDialog(this);
+            RefreshPrestige();
         }
 
         private void btnVenues_Click(object sender, EventArgs e)
         {
             using (var window = new VenuesForm(_academy))
                 window.ShowDialog(this);
+            RefreshPrestige();
         }
 
         private void btnTraining_Click(object sender, EventArgs e)
         {
             using (var window = new TrainingsForm(_academy))
                 window.ShowDialog(this);
+            RefreshPrestige();
         }
 
         private void btnCalendar_Click(object sender, EventArgs e)
