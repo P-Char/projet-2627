@@ -12,7 +12,7 @@ public static class DisplayNames
         {
             case HeroClass.Cleric: return "Cleric";
             case HeroClass.Mage: return "Mage";
-            case HeroClass.Range: return "Range";
+            case HeroClass.Ranger: return "Ranger";
             default: return "Warrior";
         }
     }

@@ -1,4 +1,7 @@
-namespace projet_2627
+using HeroAcademy.BusinessLogic;
+using projet_2627;
+
+namespace HeroAcademy.Presentation
 {
     internal static class Program
     {
@@ -11,7 +14,8 @@ namespace projet_2627
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new MainForm());
+            var academy = new Academy(Path.Combine(AppContext.BaseDirectory, "Data"));
+            Application.Run(new MainForm(academy));
         }
     }
 }

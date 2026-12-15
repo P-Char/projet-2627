@@ -10,4 +10,9 @@ public class Venue : Entity
     {
         get { return DisplayNames.Of(Type); }
     }
+
+    public override string ToString()
+    {
+        return Name + " (" + Capacity + " seats)";
+    }
 }

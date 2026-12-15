@@ -8,7 +8,7 @@ public enum HeroClass
 {
     Warrior,
     Mage,
-    Range,
+    Ranger,
     Cleric,
 
 }

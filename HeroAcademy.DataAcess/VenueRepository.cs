@@ -63,7 +63,7 @@ public class VenueRepository : JsonRepository
                 return;
             }
         }
-        throw new InvalidOperationException("Discipline #" + updated.Id + " does not exist.");
+        throw new InvalidOperationException("Venue #" + updated.Id + " does not exist.");
     }
 
     public void Delete(int id)

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HeroAcademy.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -9,8 +10,9 @@ public static class Timetable
     public static readonly TimeOnly Opening = new TimeOnly(8, 0);
     public static readonly TimeOnly Closing = new TimeOnly(18, 0); 
     public const int StepMinutes  = 30;
+    public const decimal OpeningHoursPerWeek = 50;
 
-    
+
     public static List<TimeOnly> Hours()
     {
         var hours = new List<TimeOnly>();

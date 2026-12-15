@@ -21,4 +21,9 @@ public class Discipline : Entity
     {
         get { return DisplayNames.Of(RequiredVenue); }
     }
+
+    public override string ToString()
+    {
+        return Name;
+    }
 }

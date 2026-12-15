@@ -63,7 +63,7 @@ public class TrainingRepository : JsonRepository
                 return;
             }
         }
-        throw new InvalidOperationException("Discipline #" + updated.Id + " does not exist.");
+        throw new InvalidOperationException("Training #" + updated.Id + " does not exist.");
     }
 
     public void Delete(int id)

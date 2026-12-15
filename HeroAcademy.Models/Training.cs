@@ -15,6 +15,12 @@ public class Training : Entity
     public TrainingStatus Status { get; set; } = TrainingStatus.Planned;
     public string CancellationReason { get; set; } = "";
 
+
+    public string TimeText
+    {
+        get { return StartTime + " - " + EndTime ; }
+    }
+
     public decimal DurationHours
     {
         get { return (decimal)(EndTime - StartTime).TotalHours; }

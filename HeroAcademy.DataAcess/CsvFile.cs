@@ -9,6 +9,7 @@ public static class CsvFile
 {
     public static void Write(string path, string[] header, List<string[]> lines)
     {
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
         var text = new StringBuilder();
         text.AppendLine(Line(header));
         foreach (var line in lines)
