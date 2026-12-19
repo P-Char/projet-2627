@@ -75,7 +75,8 @@ projet-2627/
   projet-2627.sln
   projet-2627/
     Program.cs           Point d'entrée de l'application
-    HeroAcademy.BusinessLogic/       
+    HeroAcademy.BusinessLogic/      
+    HeroAcademy.DataAccess/
     HeroAcademy.Models/              Classes métier (Hero, ...)
     HeroAcademy.Presentation/        Fenêtres (formulaire principal, formulaires d'ajout...)     
     HeroAcademy.Tests/               
