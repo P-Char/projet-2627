@@ -72,7 +72,7 @@ dotnet run --project HeroAcademy
 
 ```
 HeroAcademy/
-  HeroAcademy.sln
+  projet-2627.sln
   HeroAcademy/
     Program.cs           Point d'entrée de l'application
     Forms/               Fenêtres (formulaire principal, formulaires d'ajout...)
