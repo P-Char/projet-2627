@@ -71,9 +71,9 @@ dotnet run --project HeroAcademy
 <!-- À COMPLÉTER : adapte avec les vrais noms de tes classes et formulaires -->
 
 ```
-HeroAcademy/
+projet-2627/
   projet-2627.sln
-  HeroAcademy/
+  projet-2627/
     Program.cs           Point d'entrée de l'application
     Forms/               Fenêtres (formulaire principal, formulaires d'ajout...)
     Models/              Classes métier (Hero, ...)
