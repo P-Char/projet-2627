@@ -75,9 +75,10 @@ projet-2627/
   projet-2627.sln
   projet-2627/
     Program.cs           Point d'entrée de l'application
-    Forms/               Fenêtres (formulaire principal, formulaires d'ajout...)
-    Models/              Classes métier (Hero, ...)
-    Validators/          Validation des données saisies
+    HeroAcademy.BusinessLogic/       
+    HeroAcademy.Models/              Classes métier (Hero, ...)
+    HeroAcademy.Presentation/        Fenêtres (formulaire principal, formulaires d'ajout...)     
+    HeroAcademy.Tests/               
 ```
 
 ---
