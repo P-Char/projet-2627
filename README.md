@@ -53,15 +53,15 @@ L'application permet de gérer une académie de héros.
    git clone https://github.com/<ton-utilisateur>/projet-2627.git
    ```
 
-2. Ouvrir le fichier `HeroAcademy.sln` dans Visual Studio.
+2. Ouvrir le fichier `projet-2627.sln` dans Visual Studio.
 3. Lancer l'application avec **F5** (ou le bouton **Démarrer**).
 
 ### En ligne de commande
 
 ```bash
-cd hero-academy
+cd projet-2627
 dotnet build
-dotnet run --project HeroAcademy
+dotnet run --project projet-2627
 ```
 
 ---
