@@ -50,7 +50,7 @@ L'application permet de gérer une académie de héros.
 1. Cloner le dépôt :
 
    ```bash
-   git clone https://github.com/<ton-utilisateur>/hero-academy.git
+   git clone https://github.com/<ton-utilisateur>/projet-2627.git
    ```
 
 2. Ouvrir le fichier `HeroAcademy.sln` dans Visual Studio.
