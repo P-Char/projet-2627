@@ -1,4 +1,4 @@
-﻿using HeroAcademy.DataAcess;
+﻿using HeroAcademy.DataAccess;
 
 namespace HeroAcademy.BusinessLogic;
 

@@ -2,23 +2,21 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
-namespace HeroAcademy.DataAcess;
+namespace HeroAcademy.DataAccess;
 
-public class MentorRepository : JsonRepository
+public class TrainingRepository : JsonRepository
 {
-    public MentorRepository(string path) : base(path)
+    public TrainingRepository(string path) : base(path)
     {
     }
 
-    public List<Mentor> GetAll()
+    public List<Training> GetAll()
     {
         try
         {
-            var list = JsonSerializer.Deserialize(ReadFile(), typeof(List<Mentor>), Options) as List<Mentor>;
+            var list = JsonSerializer.Deserialize(ReadFile(), typeof(List<Training>), Options) as List<Training>;
             if (list == null)
                 throw new JsonException("The file contains “null”.");
             return list;
@@ -29,7 +27,7 @@ public class MentorRepository : JsonRepository
         }
     }
 
-    public Mentor GetById(int id)
+    public Training GetById(int id)
     {
         foreach (var element in GetAll())
         {
@@ -39,7 +37,7 @@ public class MentorRepository : JsonRepository
         return null;
     }
 
-    public void Add(Mentor created)
+    public void Add(Training created)
     {
         var list = GetAll();
         var largest = 0;
@@ -53,7 +51,7 @@ public class MentorRepository : JsonRepository
         Save(list);
     }
 
-    public void Update(Mentor updated)
+    public void Update(Training updated)
     {
         var list = GetAll();
         for (var i = 0; i < list.Count; i++)
@@ -65,7 +63,7 @@ public class MentorRepository : JsonRepository
                 return;
             }
         }
-        throw new InvalidOperationException("Mentor #" + updated.Id + " does not exist.");
+        throw new InvalidOperationException("Training #" + updated.Id + " does not exist.");
     }
 
     public void Delete(int id)
@@ -82,7 +80,7 @@ public class MentorRepository : JsonRepository
         Save(list);
     }
 
-    public void Save(List<Mentor> list)
+    public void Save(List<Training> list)
     {
         WriteFile(JsonSerializer.Serialize(list, Options));
     }

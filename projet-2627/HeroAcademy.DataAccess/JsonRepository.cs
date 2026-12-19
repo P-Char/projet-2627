@@ -5,7 +5,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace HeroAcademy.DataAcess;
+namespace HeroAcademy.DataAccess;
 
 public abstract class JsonRepository
 {

@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HeroAcademy.DataAcess\HeroAcademy.DataAcess.csproj" />
+    <ProjectReference Include="..\HeroAcademy.DataAccess\HeroAcademy.DataAccess.csproj" />
     <ProjectReference Include="..\HeroAcademy.Models\HeroAcademy.Models.csproj" />
   </ItemGroup>
 

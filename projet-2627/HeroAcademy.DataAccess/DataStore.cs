@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace HeroAcademy.DataAcess;
+namespace HeroAcademy.DataAccess;
 
 public class DataStore
 {

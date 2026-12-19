@@ -1,22 +1,24 @@
 ﻿using HeroAcademy.Models;
 using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Text;
 using System.Text.Json;
+using System.Xml.Linq;
 
-namespace HeroAcademy.DataAcess;
+namespace HeroAcademy.DataAccess;
 
-public class TrainingRepository : JsonRepository
+public class DisciplineRepository : JsonRepository
 {
-    public TrainingRepository(string path) : base(path)
+    public DisciplineRepository(string path) : base(path)
     {
     }
 
-    public List<Training> GetAll()
+    public List<Discipline> GetAll()
     {
         try
         {
-            var list = JsonSerializer.Deserialize(ReadFile(), typeof(List<Training>), Options) as List<Training>;
+            var list = JsonSerializer.Deserialize(ReadFile(), typeof(List<Discipline>), Options) as List<Discipline>;
             if (list == null)
                 throw new JsonException("The file contains “null”.");
             return list;
@@ -27,7 +29,7 @@ public class TrainingRepository : JsonRepository
         }
     }
 
-    public Training GetById(int id)
+    public Discipline GetById(int id)
     {
         foreach (var element in GetAll())
         {
@@ -37,7 +39,7 @@ public class TrainingRepository : JsonRepository
         return null;
     }
 
-    public void Add(Training created)
+    public void Add(Discipline created)
     {
         var list = GetAll();
         var largest = 0;
@@ -51,7 +53,7 @@ public class TrainingRepository : JsonRepository
         Save(list);
     }
 
-    public void Update(Training updated)
+    public void Update(Discipline updated)
     {
         var list = GetAll();
         for (var i = 0; i < list.Count; i++)
@@ -63,7 +65,7 @@ public class TrainingRepository : JsonRepository
                 return;
             }
         }
-        throw new InvalidOperationException("Training #" + updated.Id + " does not exist.");
+        throw new InvalidOperationException("Discipline #" + updated.Id + " does not exist.");
     }
 
     public void Delete(int id)
@@ -80,7 +82,7 @@ public class TrainingRepository : JsonRepository
         Save(list);
     }
 
-    public void Save(List<Training> list)
+    public void Save(List<Discipline> list)
     {
         WriteFile(JsonSerializer.Serialize(list, Options));
     }

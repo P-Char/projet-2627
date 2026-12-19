@@ -1,12 +1,272 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.businesslogic\\venueservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|solutionrelative:projet-2627\\heroacademy.businesslogic\\venueservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.businesslogic\\trainingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|solutionrelative:projet-2627\\heroacademy.businesslogic\\trainingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.businesslogic\\mentorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|solutionrelative:projet-2627\\heroacademy.businesslogic\\mentorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.businesslogic\\exportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|solutionrelative:projet-2627\\heroacademy.businesslogic\\exportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.businesslogic\\disciplineservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|solutionrelative:projet-2627\\heroacademy.businesslogic\\disciplineservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.businesslogic\\dashboardservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|solutionrelative:projet-2627\\heroacademy.businesslogic\\dashboardservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.businesslogic\\academy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{705DDBA6-8AE3-972F-4DEF-CBEDDD268362}|projet-2627\\HeroAcademy.BusinessLogic\\HeroAcademy.BusinessLogic.csproj|solutionrelative:projet-2627\\heroacademy.businesslogic\\academy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.dataaccess\\csvfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|solutionrelative:projet-2627\\heroacademy.dataaccess\\csvfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.dataaccess\\venuerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|solutionrelative:projet-2627\\heroacademy.dataaccess\\venuerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.dataaccess\\trainingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|solutionrelative:projet-2627\\heroacademy.dataaccess\\trainingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.dataaccess\\mentorrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|solutionrelative:projet-2627\\heroacademy.dataaccess\\mentorrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.dataaccess\\jsonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|solutionrelative:projet-2627\\heroacademy.dataaccess\\jsonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.dataaccess\\disciplinerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|solutionrelative:projet-2627\\heroacademy.dataaccess\\disciplinerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|c:\\users\\charles\\helb\\apps apps\\projet-2627\\projet-2627\\heroacademy.dataaccess\\datastore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85147280-8796-73EB-5A1F-F232754892B9}|projet-2627\\HeroAcademy.DataAccess\\HeroAcademy.DataAccess.csproj|solutionrelative:projet-2627\\heroacademy.dataaccess\\datastore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "VenueService.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\VenueService.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.BusinessLogic\\VenueService.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\VenueService.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.BusinessLogic\\VenueService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:43:37.837Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TrainingService.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\TrainingService.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.BusinessLogic\\TrainingService.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\TrainingService.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.BusinessLogic\\TrainingService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:43:29.24Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MentorService.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\MentorService.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.BusinessLogic\\MentorService.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\MentorService.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.BusinessLogic\\MentorService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:43:20.355Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ExportService.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\ExportService.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.BusinessLogic\\ExportService.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\ExportService.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.BusinessLogic\\ExportService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:43:04.701Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DisciplineService.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\DisciplineService.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.BusinessLogic\\DisciplineService.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\DisciplineService.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.BusinessLogic\\DisciplineService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:42:58.924Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DashBoardService.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\DashBoardService.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.BusinessLogic\\DashBoardService.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\DashBoardService.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.BusinessLogic\\DashBoardService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:42:53.406Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "VenueRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\VenueRepository.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.DataAccess\\VenueRepository.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\VenueRepository.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.DataAccess\\VenueRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:42:35.019Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "TrainingRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\TrainingRepository.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.DataAccess\\TrainingRepository.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\TrainingRepository.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.DataAccess\\TrainingRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:42:30.554Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MentorRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\MentorRepository.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.DataAccess\\MentorRepository.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\MentorRepository.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.DataAccess\\MentorRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:42:24.444Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "JsonRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\JsonRepository.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.DataAccess\\JsonRepository.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\JsonRepository.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.DataAccess\\JsonRepository.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwAcAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:42:17.042Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "DisciplineRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\DisciplineRepository.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.DataAccess\\DisciplineRepository.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\DisciplineRepository.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.DataAccess\\DisciplineRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:42:06.332Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "DataStore.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\DataStore.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.DataAccess\\DataStore.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\DataStore.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.DataAccess\\DataStore.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:42:00.349Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CsvFile.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\CsvFile.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.DataAccess\\CsvFile.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.DataAccess\\CsvFile.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.DataAccess\\CsvFile.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAUAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:41:46.138Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Academy.cs",
+              "DocumentMoniker": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\Academy.cs",
+              "RelativeDocumentMoniker": "projet-2627\\HeroAcademy.BusinessLogic\\Academy.cs",
+              "ToolTip": "C:\\Users\\Charles\\HELB\\apps apps\\projet-2627\\projet-2627\\HeroAcademy.BusinessLogic\\Academy.cs",
+              "RelativeToolTip": "projet-2627\\HeroAcademy.BusinessLogic\\Academy.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:38:33.66Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

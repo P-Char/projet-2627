@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 
-namespace HeroAcademy.DataAcess;
+namespace HeroAcademy.DataAccess;
 
 public class VenueRepository : JsonRepository
 {

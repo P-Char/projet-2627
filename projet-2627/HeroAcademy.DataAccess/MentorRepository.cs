@@ -1,24 +1,24 @@
 ﻿using HeroAcademy.Models;
 using System;
 using System.Collections.Generic;
-using System.Dynamic;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
-using System.Xml.Linq;
+using System.Text.Json.Serialization;
 
-namespace HeroAcademy.DataAcess;
+namespace HeroAcademy.DataAccess;
 
-public class DisciplineRepository : JsonRepository
+public class MentorRepository : JsonRepository
 {
-    public DisciplineRepository(string path) : base(path)
+    public MentorRepository(string path) : base(path)
     {
     }
 
-    public List<Discipline> GetAll()
+    public List<Mentor> GetAll()
     {
         try
         {
-            var list = JsonSerializer.Deserialize(ReadFile(), typeof(List<Discipline>), Options) as List<Discipline>;
+            var list = JsonSerializer.Deserialize(ReadFile(), typeof(List<Mentor>), Options) as List<Mentor>;
             if (list == null)
                 throw new JsonException("The file contains “null”.");
             return list;
@@ -29,7 +29,7 @@ public class DisciplineRepository : JsonRepository
         }
     }
 
-    public Discipline GetById(int id)
+    public Mentor GetById(int id)
     {
         foreach (var element in GetAll())
         {
@@ -39,7 +39,7 @@ public class DisciplineRepository : JsonRepository
         return null;
     }
 
-    public void Add(Discipline created)
+    public void Add(Mentor created)
     {
         var list = GetAll();
         var largest = 0;
@@ -53,7 +53,7 @@ public class DisciplineRepository : JsonRepository
         Save(list);
     }
 
-    public void Update(Discipline updated)
+    public void Update(Mentor updated)
     {
         var list = GetAll();
         for (var i = 0; i < list.Count; i++)
@@ -65,7 +65,7 @@ public class DisciplineRepository : JsonRepository
                 return;
             }
         }
-        throw new InvalidOperationException("Discipline #" + updated.Id + " does not exist.");
+        throw new InvalidOperationException("Mentor #" + updated.Id + " does not exist.");
     }
 
     public void Delete(int id)
@@ -82,7 +82,7 @@ public class DisciplineRepository : JsonRepository
         Save(list);
     }
 
-    public void Save(List<Discipline> list)
+    public void Save(List<Mentor> list)
     {
         WriteFile(JsonSerializer.Serialize(list, Options));
     }
