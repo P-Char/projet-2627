@@ -1,96 +1,96 @@
-# Académie des Héros (HeroAcademy)
+# Hero Academy (Académie des Héros)
 
-Application de bureau développée en **C#** avec **Windows Forms (.NET)** dans le cadre d'un cours à la **Haute École Libre de Bruxelles (HELB)**.
+Desktop application built in **C#** with **Windows Forms (.NET)** for a course at the **Haute École Libre de Bruxelles (HELB)**.
 
-L'application permet de gérer une académie de héros.
-<!-- À COMPLÉTER : une ou deux phrases sur ce que fait exactement l'application (ex. gérer les héros, leurs classes, leurs missions...) -->
-
----
-
-## Aperçu
-
-<!-- À COMPLÉTER : ajoute une ou deux captures d'écran -->
-<!-- ![Fenêtre principale](docs/screenshots/main.png) -->
+The application is used to manage an academy of heroes.
+<!-- TO DO: one or two sentences on exactly what the application does (e.g. manage heroes, their classes, their missions...) -->
 
 ---
 
-## Fonctionnalités
+## Preview
 
-<!-- À COMPLÉTER : adapte la liste à ce que fait vraiment ton application -->
-
-- Affichage de la liste des héros
-- Ajout d'un nouveau héros via un formulaire
-- Modification et suppression d'un héros
-- Validation des données saisies avant l'enregistrement
+<!-- TO DO: add one or two screenshots -->
+<!-- ![Main window](docs/screenshots/main.png) -->
 
 ---
 
-## Technologies
+## Features
 
-| Technologie | Utilisation |
+<!-- TO DO: adapt this list to what your application really does -->
+
+- Display the list of heroes
+- Add a new hero through a form
+- Edit and delete a hero
+- Validate the entered data before saving
+
+---
+
+## Tech stack
+
+| Technology | Used for |
 |---|---|
-| C# | Langage principal |
-| .NET | Plateforme |
-| Windows Forms | Interface graphique |
-| Visual Studio | Environnement de développement |
-<!-- À COMPLÉTER : version de .NET, base de données ou fichier de sauvegarde si utilisé -->
+| C# | Main language |
+| .NET | Platform |
+| Windows Forms | Graphical user interface |
+| Visual Studio | Development environment |
+<!-- TO DO: .NET version, database or save file if used -->
 
 ---
 
-## Installation
+## Getting started
 
-### Prérequis
+### Requirements
 
 - Windows
-- Visual Studio 2022 (ou plus récent) avec la charge de travail **Développement .NET Desktop**
-- SDK .NET <!-- À COMPLÉTER : version, ex. .NET 8 -->
+- Visual Studio 2022 (or newer) with the **.NET desktop development** workload
+- .NET SDK <!-- TO DO: version, e.g. .NET 8 -->
 
-### Lancer le projet
+### Run the project
 
-1. Cloner le dépôt :
+1. Clone the repository:
 
    ```bash
-   git clone https://github.com/<ton-utilisateur>/projet-2627.git
+   git clone https://github.com/<your-username>/hero-academy.git
    ```
 
-2. Ouvrir le fichier `projet-2627.sln` dans Visual Studio.
-3. Lancer l'application avec **F5** (ou le bouton **Démarrer**).
+2. Open `HeroAcademy.sln` in Visual Studio.
+3. Start the application with **F5** (or the **Start** button).
 
-### En ligne de commande
+### From the command line
 
 ```bash
-cd projet-2627
+cd hero-academy
 dotnet build
-dotnet run --project projet-2627
+dotnet run --project HeroAcademy
 ```
 
 ---
 
-## Structure du projet
+## Project structure
 
-<!-- À COMPLÉTER : adapte avec les vrais noms de tes classes et formulaires -->
+<!-- TO DO: replace with the real names of your classes and forms -->
 
 ```
-projet-2627/
-  projet-2627.sln
-  projet-2627/
-    Program.cs           Point d'entrée de l'application
-    HeroAcademy.BusinessLogic/      
-    HeroAcademy.DataAccess/
-    HeroAcademy.Models/              Classes métier (Hero, ...)
-    HeroAcademy.Presentation/        Fenêtres (formulaire principal, formulaires d'ajout...)     
-    HeroAcademy.Tests/               
+projet-2627/  
+   projet-2627.sln  
+   projet-2627/    
+      Program.cs                       Application entry point
+      HeroAcademy.BusinessLogic/          
+      HeroAcademy.DataAccess/    
+      HeroAcademy.Models/              Business classes (Hero, ...)
+      HeroAcademy.Presentation/        Windows (main form, add forms...)
+      HeroAcademy.Tests/               Validation of the entered data
 ```
 
 ---
 
-## Auteur
+## Author
 
 **Charles Pereira Cortes**
-Étudiant en informatique, Haute École Libre de Bruxelles (HELB)
+Computer science student, Haute École Libre de Bruxelles (HELB)
 
 ---
 
-## Licence
+## License
 
-Projet réalisé dans un cadre scolaire, Haute École Libre de Bruxelles (HELB).
+School project, Haute École Libre de Bruxelles (HELB).
