@@ -6,14 +6,14 @@ The application is used to manage an academy of heroes.
 <!-- TO DO: one or two sentences on exactly what the application does (e.g. manage heroes, their classes, their missions...) -->
 
 ---
-
+<!--
 ## Preview
 
-<!-- TO DO: add one or two screenshots -->
-<!-- ![Main window](docs/screenshots/main.png) -->
+ TO DO: add one or two screenshots -->
+<!-- ![Main window](docs/screenshots/main.png) 
 
----
-
+--- 
+-->
 ## Features
 
 <!-- TO DO: adapt this list to what your application really does -->
