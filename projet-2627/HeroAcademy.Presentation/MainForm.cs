@@ -13,16 +13,14 @@ namespace projet_2627
         {
             InitializeComponent();
             _academy = academy;
-
             LoadSounds();
-            ApplyColors();
-            RefreshPrestige();
+            Theme.Apply(this);
         }
         private void MainForm_Load(object sender, EventArgs e)
         {
             try
             {
-                _prestige = _academy.DashBoardServices.Prestige();
+                _prestige = _academy.DashBoard.Prestige();
                 ShowPrestige();
             }
             catch (Exception ex)
@@ -31,40 +29,29 @@ namespace projet_2627
             }
         }
 
+        /// <summary>Chaque son est ouvert une fois sous un petit nom, puis joué avec ce nom. La musique démarre ici.</summary>
         private void LoadSounds()
         {
             Sounds.Load("music", "music.wav");
             Sounds.Volume("music", 250);
-            Sounds.Loop("music");
             Sounds.Load("click", "click.wav");
             Sounds.Load("success", "success.wav");
             Sounds.Load("fanfare", "fanfare.wav");
+            Sounds.StartMusic();
         }
-
-        private void ApplyColors()
-        {
-            BackColor = Theme.Background;
-            lblTitle.ForeColor = Theme.Gold;
-            lblPrestige.ForeColor = Theme.Gold;
-            lblSubtitle.ForeColor = Theme.Muted;
-            btnMusic.ForeColor = Theme.Gold;
-            btnMusic.BackColor = Theme.Background;
-            btnMusic.FlatAppearance.BorderColor = Theme.Gold;
-        }
-
 
         private void ShowPrestige()
         {
             lblPrestige.Text = "✦ " + _prestige + " prestige points";
         }
 
-        /// <summary>After each window: recompute the prestige, fanfare if it went up.</summary>
+        /// <summary>Après chaque fenêtre : recalcule le prestige, et joue la fanfare s'il a augmenté.</summary>
         private void RefreshPrestige()
         {
             try
             {
-                var newPrestige = _academy.DashBoardServices.Prestige();
-                if (newPrestige > _prestige && _music)
+                var newPrestige = _academy.DashBoard.Prestige();
+                if (newPrestige > _prestige)
                     Sounds.Play("fanfare");
                 _prestige = newPrestige;
                 ShowPrestige();
@@ -75,25 +62,27 @@ namespace projet_2627
             }
         }
 
-        private void btnMentors_Click(object sender, EventArgs e)
+        /// <summary>Ouvre une fenêtre en modal (avec l'Academy), la libère à sa fermeture, puis rafraîchit le prestige.</summary>
+        private void OpenWindow(Form window)
         {
-            using (var window = new MentorsForm(_academy))
+            using (window)
                 window.ShowDialog(this);
             RefreshPrestige();
+        }
+
+        private void btnMentors_Click(object sender, EventArgs e)
+        {
+            OpenWindow(new MentorsForm(_academy));
         }
 
         private void btnDisciplines_Click(object sender, EventArgs e)
         {
-            using (var window = new DisciplinesForm(_academy))
-                window.ShowDialog(this);
-            RefreshPrestige();
+            OpenWindow(new DisciplinesForm(_academy));
         }
 
         private void btnVenues_Click(object sender, EventArgs e)
         {
-            using (var window = new VenuesForm(_academy))
-                window.ShowDialog(this);
-            RefreshPrestige();
+            OpenWindow(new VenuesForm(_academy));
         }
 
         private void btnTraining_Click(object sender, EventArgs e)
@@ -105,43 +94,44 @@ namespace projet_2627
 
         private void btnCalendar_Click(object sender, EventArgs e)
         {
-            using (var window = new CalendarForm(_academy))
-                window.ShowDialog(this);
+            OpenWindow(new CalendarForm(_academy));
         }
 
         private void btnDashBoard_Click(object sender, EventArgs e)
         {
-            using (var window = new DashBoardForm(_academy))
-                window.ShowDialog(this);
+            OpenWindow(new DashBoardForm(_academy));
         }
 
         private void btnMentorSchedules_Click(object sender, EventArgs e)
         {
-            try
+            using (var dialog = new FolderBrowserDialog())
             {
-                // Dossier "Exports" à côté de l'application (créé s'il n'existe pas)
-                var folder = Path.Combine(AppContext.BaseDirectory, "Exports");
-                var count = _academy.Exports.ExportMentorSchedules(folder);
+                dialog.Description = "Choose the folder for the mentor road maps";
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                    return;   // l'utilisateur a annulé : rien à faire
 
-                MessageBox.Show(count + " road maps exported to:" + Environment.NewLine + folder,
-                                "Export", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                Messages.Error(ex);
+                try
+                {
+                    var count = _academy.Export.ExportMentorSchedules(dialog.SelectedPath);
+                    Sounds.Play("success");
+                    MessageBox.Show(count + " road maps exported to:" + Environment.NewLine + dialog.SelectedPath,
+                                    "Mentor schedules", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    Messages.Error(ex);
+                }
             }
         }
 
+        /// <summary>Coupe tous les sons (musique et effets), ou les rétablit, et met à jour le texte du bouton.</summary>
         private void btnMusic_Click(object sender, EventArgs e)
         {
-            _music = !_music;
-            if (_music)
-                Sounds.Loop("music");
-            else
-                Sounds.Pause("music");
-            btnMusic.Text = _music ? "♪ Music: on" : "♪ Music: off";
+            Sounds.Toggle();
+            btnMusic.Text = Sounds.IsMuted ? "♪ Sound: off" : "♪ Sound: on";
         }
 
+        /// <summary>À la fermeture de l'application : on ferme tous les sons ouverts.</summary>
         private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
         {
             Sounds.CloseAll();

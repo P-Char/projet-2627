@@ -2,9 +2,10 @@ using HeroAcademy.Models;
 
 namespace HeroAcademy.Tests;
 
-/// <summary>R8 and R9 for the mentors.</summary>
+/// <summary>R8 et R9 pour les mentors.</summary>
 public class MentorServiceTests : AcademyTestBase
 {
+    /// <summary>R8 : un nom déjà utilisé, même écrit en minuscules, est refusé.</summary>
     [Fact]
     public void NameAlreadyUsed_InLowerCase_IsRejectedR8()
     {
@@ -13,6 +14,7 @@ public class MentorServiceTests : AcademyTestBase
         AssertRule("R8", () => AddMentor("aldric"));
     }
 
+    /// <summary>R9 : un mentor qui a un entraînement annulé ne peut pas être supprimé.</summary>
     [Fact]
     public void DeleteMentorWithCancelledSession_IsRejectedR9()
     {
@@ -22,9 +24,10 @@ public class MentorServiceTests : AcademyTestBase
         var training = Plan(discipline, mentor, venue, 10, 0, 12, 0);
         Academy.Trainings.Cancel(training.Id, "Holidays");
 
-        AssertRule("R9", () => Academy.Mentors.Delete(mentor.Id));   // even cancelled, it still counts
+        AssertRule("R9", () => Academy.Mentors.Delete(mentor.Id));   // même annulé, il compte encore
     }
 
+    /// <summary>Un mentor sans entraînement peut être supprimé.</summary>
     [Fact]
     public void DeleteMentorWithoutSession_IsAccepted()
     {

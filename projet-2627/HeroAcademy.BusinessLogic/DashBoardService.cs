@@ -2,16 +2,20 @@
 
 namespace HeroAcademy.BusinessLogic;
 
-/// <summary>F6 - Le tableau de la guilde : jauges, disciplines incomplètes, hauts faits, prestige.</summary>
+/// <summary>
+/// F6 : le tableau de la guilde (jauges, disciplines à compléter, hauts faits, prestige).
+/// Seuls les entraînements PLANIFIÉS comptent. La fenêtre ne fait que l'affichage.
+/// </summary>
 public class DashBoardService
 {
     public const int PointsPerHour = 10;
     public const int PointsPerAchievement = 250;
-    public const int FlourishingTarget = 25;     // au moins 25 entraînements planifiés
-    public const decimal RestedLimit = 0.80m;    // aucun mentor au-dessus de 80 % de son endurance
+    public const int ThrivingTarget = 25;        // « Thriving academy » : au moins 25 entraînements planifiés
+    public const decimal RestedLimit = 0.80m;    // « Rested mentors » : personne au-delà de 80 % de son endurance
 
     private readonly DataStore _store;
 
+    /// <summary>Reçoit le DataStore partagé par tous les services.</summary>
     public DashBoardService(DataStore store)
     {
         _store = store;
@@ -20,7 +24,7 @@ public class DashBoardService
     /// <summary>Une jauge par mentor : heures planifiées sur son endurance.</summary>
     public List<Measure> MentorEndurance()
     {
-        var mentorService = new MentorService(_store);
+        var mentorService = new MentorService(_store);   // on réutilise PlannedHours
         var result = new List<Measure>();
         foreach (var mentor in _store.Mentors.GetAll())
         {
@@ -37,7 +41,7 @@ public class DashBoardService
     /// <summary>Une jauge par lieu : heures réservées sur les 50 h d'ouverture.</summary>
     public List<Measure> VenueOccupancy()
     {
-        var venueService = new VenueService(_store);
+        var venueService = new VenueService(_store);   // on réutilise BookedHours
         var result = new List<Measure>();
         foreach (var venue in _store.Venues.GetAll())
         {
@@ -51,10 +55,10 @@ public class DashBoardService
         return result;
     }
 
-    /// <summary>Les disciplines qui n'ont pas encore toutes leurs heures planifiées.</summary>
+    /// <summary>Les disciplines dont les heures planifiées sont inférieures aux heures prévues.</summary>
     public List<Measure> IncompleteDisciplines()
     {
-        var disciplineService = new DisciplineService(_store);
+        var disciplineService = new DisciplineService(_store);   // on réutilise PlannedHours
         var result = new List<Measure>();
         foreach (var discipline in _store.Disciplines.GetAll())
         {
@@ -65,18 +69,20 @@ public class DashBoardService
         return result;
     }
 
-    /// <summary>Les 4 hauts faits, débloqués ou non.</summary>
+    /// <summary>Les 4 hauts faits, obtenus ou non.</summary>
     public List<Achievement> Achievements()
     {
         var result = new List<Achievement>();
 
+        // Grimoire complet : aucune discipline à compléter
         result.Add(new Achievement
         {
             Title = "Complete grimoire",
-            Description = "Every discipline has all its hours planned.",
+            Description = "Every discipline has all its hours.",
             Unlocked = IncompleteDisciplines().Count == 0
         });
 
+        // Mentors reposés : aucun mentor au-delà de 80 % de son endurance
         var rested = true;
         foreach (var measure in MentorEndurance())
         {
@@ -86,10 +92,11 @@ public class DashBoardService
         result.Add(new Achievement
         {
             Title = "Rested mentors",
-            Description = "No mentor above 80 % of his endurance.",
+            Description = "No mentor above 80% of their endurance.",
             Unlocked = rested
         });
 
+        // Tous les lieux servent : chaque lieu accueille au moins un entraînement
         var allUsed = true;
         foreach (var measure in VenueOccupancy())
         {
@@ -98,11 +105,12 @@ public class DashBoardService
         }
         result.Add(new Achievement
         {
-            Title = "All venues used",
+            Title = "Every venue is used",
             Description = "Every venue hosts at least one training session.",
             Unlocked = allUsed
         });
 
+        // Académie florissante : au moins 25 entraînements planifiés
         var plannedCount = 0;
         foreach (var training in _store.Trainings.GetAll())
         {
@@ -111,15 +119,15 @@ public class DashBoardService
         }
         result.Add(new Achievement
         {
-            Title = "Flourishing academy",
-            Description = "At least " + FlourishingTarget + " planned training sessions.",
-            Unlocked = plannedCount >= FlourishingTarget
+            Title = "Thriving academy",
+            Description = "At least " + ThrivingTarget + " training sessions planned.",
+            Unlocked = plannedCount >= ThrivingTarget
         });
 
         return result;
     }
 
-    /// <summary>10 points par heure planifiée + 250 par haut fait débloqué.</summary>
+    /// <summary>Prestige = 10 points par heure planifiée + 250 points par haut fait obtenu.</summary>
     public int Prestige()
     {
         decimal hours = 0;

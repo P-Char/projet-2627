@@ -4,11 +4,12 @@ using HeroAcademy.Presentation.Controls;
 
 namespace HeroAcademy.Presentation
 {
-    /// <summary>F5 - The week, drawn, with a filter by mentor, discipline or venue.</summary>
+    /// <summary>F5 - La semaine dessinée, avec un filtre par mentor, par discipline ou par lieu.</summary>
     public partial class CalendarForm : Form
     {
         private readonly Academy _academy;
 
+        /// <summary>Reçoit l'Academy du menu principal.</summary>
         public CalendarForm(Academy academy)
         {
             InitializeComponent();
@@ -16,11 +17,12 @@ namespace HeroAcademy.Presentation
             Theme.Apply(this);
         }
 
+        /// <summary>À l'ouverture : remplit les filtres, puis dessine la semaine.</summary>
         private void CalendarForm_Load(object sender, EventArgs e)
         {
             try
             {
-                FillCategories();   // already triggers FillFilter and FillCalendar
+                FillCategories();   // déclenche déjà FillFilter et FillCalendar
                 FillCalendar();
             }
             catch (Exception ex)
@@ -29,7 +31,7 @@ namespace HeroAcademy.Presentation
             }
         }
 
-        /// <summary>1st filter: the category.</summary>
+        /// <summary>1er filtre : la catégorie.</summary>
         private void FillCategories()
         {
             academyFilterCB.Items.Clear();
@@ -40,7 +42,7 @@ namespace HeroAcademy.Presentation
             academyFilterCB.SelectedIndex = 0;
         }
 
-        /// <summary>2nd filter: the elements of the chosen category.</summary>
+        /// <summary>2e filtre : les éléments de la catégorie choisie (des objets, affichés par leur ToString()).</summary>
         private void FillFilter()
         {
             everythingFilterCB.Items.Clear();
@@ -61,19 +63,19 @@ namespace HeroAcademy.Presentation
                     everythingFilterCB.Items.Add(venue);
             }
 
-            everythingFilterCB.Enabled = everythingFilterCB.Items.Count > 0;   // greyed for "Whole academy"
+            everythingFilterCB.Enabled = everythingFilterCB.Items.Count > 0;   // grisé pour « Whole academy »
             if (everythingFilterCB.Items.Count > 0)
                 everythingFilterCB.SelectedIndex = 0;
         }
 
-        /// <summary>The sessions that pass the filter, given to the drawn calendar.</summary>
+        /// <summary>Les entraînements qui passent le filtre sont donnés au calendrier dessiné ; le résumé compte les planifiés.</summary>
         private void FillCalendar()
         {
             var shown = new List<TrainingView>();
             var plannedCount = 0;
             decimal plannedHours = 0;
 
-            foreach (var view in _academy.Trainings.GetAll(cancelCkBox.Checked))   // sorted by day and time
+            foreach (var view in _academy.Trainings.GetAll(cancelCkBox.Checked))   // triés par jour et par heure
             {
                 if (!Matches(view))
                     continue;
@@ -89,7 +91,10 @@ namespace HeroAcademy.Presentation
             lblSousSummary.Text = plannedCount + " training session(s) · " + Theme.Hours(plannedHours) + " h this week";
         }
 
-        /// <summary>Does this session match the element chosen in the 2nd filter?</summary>
+        /// <summary>
+        /// Cet entraînement correspond-il à l'élément choisi dans le 2e filtre ?
+        /// On essaie les trois types avec "as" : un seul ne donne pas null.
+        /// </summary>
         private bool Matches(TrainingView view)
         {
             var selected = everythingFilterCB.SelectedItem;
@@ -106,9 +111,10 @@ namespace HeroAcademy.Presentation
             if (venue != null)
                 return view.Training.VenueId == venue.Id;
 
-            return true;   // "Whole academy": everything is shown
+            return true;   // « Whole academy » : tout est affiché
         }
 
+        /// <summary>Changement de catégorie : on remplit le 2e filtre, puis on redessine.</summary>
         private void academyFilterCB_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
@@ -122,6 +128,7 @@ namespace HeroAcademy.Presentation
             }
         }
 
+        /// <summary>Changement d'élément dans le 2e filtre : on redessine.</summary>
         private void everythingFilterCB_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
@@ -134,6 +141,7 @@ namespace HeroAcademy.Presentation
             }
         }
 
+        /// <summary>Case « afficher les annulés » : on redessine.</summary>
         private void cancelCkBox_CheckedChanged(object sender, EventArgs e)
         {
             try

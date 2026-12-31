@@ -4,28 +4,31 @@ using HeroAcademy.Presentation.Controls;
 
 namespace HeroAcademy.Presentation
 {
-    /// <summary>F2 - The disciplines: filter by required venue, list, details with the planned hours.</summary>
+    /// <summary>F2 - Les disciplines : filtre par lieu requis, liste, fiche avec les heures planifiées.</summary>
     public partial class DisciplinesForm : Form
     {
         private readonly Academy _academy;
-        private int _currentId;   // 0 = new discipline
+        private int _currentId;   // 0 = nouvelle discipline
 
+        /// <summary>Reçoit l'Academy du menu principal, prépare la grille, la jauge et les listes déroulantes.</summary>
         public DisciplinesForm(Academy academy)
         {
             InitializeComponent();
             _academy = academy;
-            disciplinesGrid.AutoGenerateColumns = false;
+            disciplinesGrid.AutoGenerateColumns = false;   // on garde les colonnes du Designer
             gaugePlanned.Mode = GaugeMode.Progress;
             FillLists();
             Theme.Apply(this);
         }
 
+        /// <summary>À l'ouverture : filtre sur « tous les lieux », puis affiche la liste.</summary>
         private void DisciplinesForm_Load(object sender, EventArgs e)
         {
-            venuesFilterCB.SelectedIndex = 0;   // "(All venues)": its items are in the designer
+            venuesFilterCB.SelectedIndex = 0;   // "(All venues)" : ses éléments sont dans le Designer
             Reload(0);
         }
 
+        /// <summary>Remplit les listes des classes et des types de lieu, dans l'ordre des énumérations.</summary>
         private void FillLists()
         {
             classCB.Items.Clear();
@@ -40,6 +43,10 @@ namespace HeroAcademy.Presentation
             requiredVenueCB.SelectedIndex = 0;
         }
 
+        /// <summary>
+        /// Relit les disciplines (avec le filtre) et sélectionne celle qui a cet identifiant.
+        /// Index 0 du filtre = toutes ; index n = le type de lieu n - 1.
+        /// </summary>
         private void Reload(int idToSelect)
         {
             try
@@ -60,15 +67,17 @@ namespace HeroAcademy.Presentation
                 var discipline = row.DataBoundItem as Discipline;
                 if (discipline != null && discipline.Id == idToSelect)
                 {
-                    disciplinesGrid.CurrentCell = row.Cells[0];
+                    disciplinesGrid.CurrentCell = row.Cells[0];   // déclenche SelectionChanged
                     return;
                 }
             }
 
+            // Pas trouvée (ou 0) : aucune ligne sélectionnée, fiche vide
             disciplinesGrid.CurrentCell = null;
             ClearForm();
         }
 
+        /// <summary>Vide la fiche pour saisir une nouvelle discipline.</summary>
         private void ClearForm()
         {
             _currentId = 0;
@@ -82,6 +91,7 @@ namespace HeroAcademy.Presentation
             gaugePlanned.Maximum = hoursNum.Value;
         }
 
+        /// <summary>Une ligne est sélectionnée : on copie la discipline dans la fiche et on met la jauge à jour.</summary>
         private void disciplinesGrid_SelectionChanged(object sender, EventArgs e)
         {
             if (disciplinesGrid.SelectedRows.Count == 0)
@@ -108,7 +118,7 @@ namespace HeroAcademy.Presentation
             gaugePlanned.Maximum = discipline.HoursPerWeek;
         }
 
-        // The class column in the class color, the hours with a dot
+        /// <summary>La colonne Classe dans la couleur de la classe, les heures avec un point.</summary>
         private void disciplinesGrid_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             var discipline = disciplinesGrid.Rows[e.RowIndex].DataBoundItem as Discipline;
@@ -124,22 +134,26 @@ namespace HeroAcademy.Presentation
             }
         }
 
+        /// <summary>Changement du filtre : on relit la liste en gardant la sélection si possible.</summary>
         private void venuesFilterCB_SelectedIndexChanged(object sender, EventArgs e)
         {
             Reload(_currentId);
         }
 
+        /// <summary>Le maximum de la jauge suit les heures par semaine saisies.</summary>
         private void hoursNum_ValueChanged(object sender, EventArgs e)
         {
             gaugePlanned.Maximum = hoursNum.Value;
         }
 
+        /// <summary>Bouton « New » : fiche vide, curseur dans le nom.</summary>
         private void btnNew_Click(object sender, EventArgs e)
         {
             ClearForm();
             nameBox.Focus();
         }
 
+        /// <summary>Bouton « Save » : ajoute (identifiant 0) ou modifie la discipline. Les règles sont dans DisciplineService.</summary>
         private void btnSave_Click(object sender, EventArgs e)
         {
             var discipline = new Discipline
@@ -158,7 +172,8 @@ namespace HeroAcademy.Presentation
                     _academy.Disciplines.Add(discipline);
                 else
                     _academy.Disciplines.Update(discipline);
-                Reload(discipline.Id);
+                Sounds.Play("success");
+                Reload(discipline.Id);   // après Add, le dépôt a rempli discipline.Id
             }
             catch (Exception ex)
             {
@@ -166,6 +181,7 @@ namespace HeroAcademy.Presentation
             }
         }
 
+        /// <summary>Bouton « Delete » : demande confirmation, puis supprime (R9 vérifiée par le service).</summary>
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (_currentId == 0)
@@ -184,6 +200,7 @@ namespace HeroAcademy.Presentation
             }
         }
 
+        /// <summary>Un NumericUpDown refuse une valeur hors de Minimum..Maximum : on la garde dedans.</summary>
         private static void SetValue(NumericUpDown numeric, decimal value)
         {
             numeric.Value = Math.Max(numeric.Minimum, Math.Min(numeric.Maximum, value));

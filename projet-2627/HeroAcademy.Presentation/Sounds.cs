@@ -1,54 +1,77 @@
-﻿using HeroAcademy.Presentation;
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using System.Text;
 
 namespace HeroAcademy.Presentation;
 
 /// <summary>
-/// Audio player based on MCI, the Windows media player (winmm.dll).
-/// Advantage over SoundPlayer: several sounds at the same time (music + clicks).
-/// Each sound is opened once under a short name (alias), then played by that name.
+/// Lecteur audio basé sur MCI, le lecteur multimédia de Windows (winmm.dll).
+/// Avantage sur SoundPlayer : plusieurs sons en même temps (musique + clics).
+/// Chaque son est ouvert une fois sous un petit nom (alias), puis joué avec ce nom.
 /// </summary>
 public static class Sounds
 {
+    // La fonction de Windows qui reçoit les commandes MCI ("open", "play", "pause"...)
     [DllImport("winmm.dll", CharSet = CharSet.Unicode)]
     private static extern int mciSendString(string command, StringBuilder answer, int size, IntPtr window);
 
+    // L'état du bouton « ♪ Sound » : c'est un réglage du lecteur, pas une donnée de l'académie
+    private static bool _muted;
+
+    /// <summary>Vrai quand le son est coupé.</summary>
+    public static bool IsMuted
+    {
+        get { return _muted; }
+    }
+
+    /// <summary>Ouvre un fichier du dossier "sounds" (à côté de l'exécutable) sous un petit nom.</summary>
     public static void Load(string name, string file)
     {
         var path = Path.Combine(AppContext.BaseDirectory, "sounds", file);
         Send("open \"" + path + "\" type mpegvideo alias " + name);
     }
 
+    /// <summary>Joue un effet depuis le début (clic, succès, fanfare). Rien quand le son est coupé.</summary>
     public static void Play(string name)
     {
+        if (_muted)
+            return;
         Send("play " + name + " from 0");
     }
 
-    public static void Loop(string name)
+    /// <summary>Lance la musique d'ambiance, en boucle.</summary>
+    public static void StartMusic()
     {
-        Send("play " + name + " repeat");
+        if (_muted)
+            return;
+        Send("play music repeat");
     }
 
-    public static void Pause(string name)
+    /// <summary>Bouton « ♪ Sound » : coupe la musique et les effets, ou les rétablit.</summary>
+    public static void Toggle()
     {
-        Send("pause " + name);
+        _muted = !_muted;
+        if (_muted)
+            Send("pause music");
+        else
+            Send("play music repeat");
     }
 
-    /// <summary>Volume from 0 to 1000.</summary>
+    /// <summary>Règle le volume d'un son, de 0 à 1000.</summary>
     public static void Volume(string name, int volume)
     {
         Send("set audio " + name + " volume to " + volume);
     }
 
+    /// <summary>Ferme tous les sons (à la fermeture du menu principal).</summary>
     public static void CloseAll()
     {
         Send("close all");
     }
 
-
-
-    // No sound (no speaker, missing file...): carry on silently.
+    /// <summary>
+    /// Envoie une commande à MCI. Pas de son (pas de haut-parleur, fichier absent...) :
+    /// MCI renvoie un code d'erreur et l'application continue sans planter.
+    /// </summary>
     private static void Send(string command)
     {
         try

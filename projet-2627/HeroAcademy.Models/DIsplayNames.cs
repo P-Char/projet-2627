@@ -1,11 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace HeroAcademy.Models;
 
-namespace HeroAcademy.Models;
-
+/// <summary>
+/// Traduit chaque valeur d'énumération en texte affichable (grilles, listes déroulantes, messages).
+/// Les textes affichés sont en anglais (contrainte du projet) : on les change ici, et seulement ici.
+/// </summary>
 public static class DisplayNames
 {
+    /// <summary>Le texte d'une classe de héros.</summary>
     public static string Of(HeroClass heroClass)
     {
         switch (heroClass)
@@ -17,6 +18,7 @@ public static class DisplayNames
         }
     }
 
+    /// <summary>Le texte d'un type de lieu.</summary>
     public static string Of(VenueType type)
     {
         switch (type)
@@ -29,6 +31,7 @@ public static class DisplayNames
         }
     }
 
+    /// <summary>Le texte d'un jour de la semaine.</summary>
     public static string Of(WeekDay day)
     {
         switch (day)
@@ -41,6 +44,7 @@ public static class DisplayNames
         }
     }
 
+    /// <summary>Le texte d'un statut d'entraînement.</summary>
     public static string Of(TrainingStatus status)
     {
         switch (status)

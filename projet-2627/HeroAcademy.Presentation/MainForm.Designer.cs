@@ -53,6 +53,7 @@
             // 
             // btnMentors
             // 
+            btnMentors.BackColor = Color.Transparent;
             btnMentors.Description = "Recruit and train the masters";
             btnMentors.Location = new Point(52, 187);
             btnMentors.Name = "btnMentors";
@@ -64,6 +65,7 @@
             // 
             // btnDisciplines
             // 
+            btnDisciplines.BackColor = Color.Transparent;
             btnDisciplines.Description = "Sword, magic, archery...";
             btnDisciplines.Location = new Point(351, 190);
             btnDisciplines.Name = "btnDisciplines";
@@ -75,6 +77,7 @@
             // 
             // btnVenues
             // 
+            btnVenues.BackColor = Color.Transparent;
             btnVenues.Description = "Arenas, forests, sanctuaries";
             btnVenues.Location = new Point(671, 190);
             btnVenues.Name = "btnVenues";
@@ -86,6 +89,7 @@
             // 
             // btnTraining
             // 
+            btnTraining.BackColor = Color.Transparent;
             btnTraining.Description = "Plan the week";
             btnTraining.Location = new Point(976, 190);
             btnTraining.Name = "btnTraining";
@@ -97,8 +101,9 @@
             // 
             // btnCalendar
             // 
+            btnCalendar.BackColor = Color.Transparent;
             btnCalendar.Description = "The week at a glance";
-            btnCalendar.Location = new Point(168, 407);
+            btnCalendar.Location = new Point(196, 407);
             btnCalendar.Name = "btnCalendar";
             btnCalendar.Size = new Size(252, 170);
             btnCalendar.Symbol = "☼";
@@ -108,6 +113,7 @@
             // 
             // btnDashBoard
             // 
+            btnDashBoard.BackColor = Color.Transparent;
             btnDashBoard.Description = "Prestige and achievements";
             btnDashBoard.Location = new Point(506, 407);
             btnDashBoard.Name = "btnDashBoard";
@@ -119,6 +125,7 @@
             // 
             // btnMentorSchedules
             // 
+            btnMentorSchedules.BackColor = Color.Transparent;
             btnMentorSchedules.Description = "Export to CSV";
             btnMentorSchedules.Location = new Point(825, 407);
             btnMentorSchedules.Name = "btnMentorSchedules";

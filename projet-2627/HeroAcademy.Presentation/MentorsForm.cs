@@ -4,27 +4,30 @@ using HeroAcademy.Presentation.Controls;
 
 namespace HeroAcademy.Presentation
 {
-    /// <summary>F1 - The mentors: search, list, details with emblem and endurance gauge.</summary>
+    /// <summary>F1 - Les mentors : recherche, liste, fiche avec emblème et jauge d'endurance.</summary>
     public partial class MentorsForm : Form
     {
         private readonly Academy _academy;
-        private int _currentId;   // 0 = new mentor
+        private int _currentId;   // 0 = nouveau mentor
 
+        /// <summary>Reçoit l'Academy du menu principal, prépare la grille, la jauge et la liste des classes.</summary>
         public MentorsForm(Academy academy)
         {
             InitializeComponent();
             _academy = academy;
-            mentorsGrid.AutoGenerateColumns = false;
+            mentorsGrid.AutoGenerateColumns = false;   // on garde les colonnes du Designer
             gaugeEndurance.Mode = GaugeMode.Endurance;
             FillClasses();
             Theme.Apply(this);
         }
 
+        /// <summary>À l'ouverture : affiche tous les mentors, aucun sélectionné.</summary>
         private void MentorsForm_Load(object sender, EventArgs e)
         {
             Reload(0);
         }
 
+        /// <summary>Remplit la liste des classes de héros, dans l'ordre de l'énumération.</summary>
         private void FillClasses()
         {
             classCB.Items.Clear();
@@ -33,7 +36,7 @@ namespace HeroAcademy.Presentation
             classCB.SelectedIndex = 0;
         }
 
-        /// <summary>Reads the mentors again (with the search) and selects the one with this id.</summary>
+        /// <summary>Relit les mentors (avec la recherche) et sélectionne celui qui a cet identifiant.</summary>
         private void Reload(int idToSelect)
         {
             try
@@ -51,15 +54,17 @@ namespace HeroAcademy.Presentation
                 var mentor = row.DataBoundItem as Mentor;
                 if (mentor != null && mentor.Id == idToSelect)
                 {
-                    mentorsGrid.CurrentCell = row.Cells[0];
+                    mentorsGrid.CurrentCell = row.Cells[0];   // déclenche SelectionChanged
                     return;
                 }
             }
 
+            // Pas trouvé (ou 0) : aucune ligne sélectionnée, fiche vide
             mentorsGrid.CurrentCell = null;
             ClearForm();
         }
 
+        /// <summary>Vide la fiche pour saisir un nouveau mentor.</summary>
         private void ClearForm()
         {
             _currentId = 0;
@@ -73,6 +78,7 @@ namespace HeroAcademy.Presentation
             gaugeEndurance.Maximum = enduranceNum.Value;
         }
 
+        /// <summary>Une ligne est sélectionnée : on copie le mentor dans la fiche et on met la jauge à jour.</summary>
         private void mentorsGrid_SelectionChanged(object sender, EventArgs e)
         {
             if (mentorsGrid.SelectedRows.Count == 0)
@@ -99,7 +105,7 @@ namespace HeroAcademy.Presentation
             gaugeEndurance.Maximum = mentor.MaxEndurance;
         }
 
-        // The class column in the class color, the hours with a dot
+        /// <summary>La colonne Classe dans la couleur de la classe, les heures avec un point.</summary>
         private void mentorsGrid_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             var mentor = mentorsGrid.Rows[e.RowIndex].DataBoundItem as Mentor;
@@ -115,34 +121,39 @@ namespace HeroAcademy.Presentation
             }
         }
 
+        /// <summary>La recherche filtre la liste à chaque lettre tapée, en gardant la sélection si possible.</summary>
         private void searchFilter_TextChanged(object sender, EventArgs e)
         {
             Reload(_currentId);
         }
 
-        // The emblem and the gauge follow the form while the user types
+        /// <summary>L'emblème suit la classe choisie pendant la saisie.</summary>
         private void classCB_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (classCB.SelectedIndex >= 0)
                 emblem.HeroClass = (HeroClass)classCB.SelectedIndex;
         }
 
+        /// <summary>L'emblème affiche le niveau saisi.</summary>
         private void LevelNum_ValueChanged(object sender, EventArgs e)
         {
             emblem.Level = (int)LevelNum.Value;
         }
 
+        /// <summary>Le maximum de la jauge suit l'endurance saisie.</summary>
         private void enduranceNum_ValueChanged(object sender, EventArgs e)
         {
             gaugeEndurance.Maximum = enduranceNum.Value;
         }
 
+        /// <summary>Bouton « New » : fiche vide, curseur dans le nom.</summary>
         private void btnNew_Click(object sender, EventArgs e)
         {
             ClearForm();
             nameBox.Focus();
         }
 
+        /// <summary>Bouton « Save » : ajoute (identifiant 0) ou modifie le mentor. Les règles sont dans MentorService.</summary>
         private void btnSave_Click(object sender, EventArgs e)
         {
             var mentor = new Mentor
@@ -161,7 +172,8 @@ namespace HeroAcademy.Presentation
                     _academy.Mentors.Add(mentor);
                 else
                     _academy.Mentors.Update(mentor);
-                Reload(mentor.Id);
+                Sounds.Play("success");
+                Reload(mentor.Id);   // après Add, le dépôt a rempli mentor.Id
             }
             catch (Exception ex)
             {
@@ -169,6 +181,7 @@ namespace HeroAcademy.Presentation
             }
         }
 
+        /// <summary>Bouton « Delete » : demande confirmation, puis supprime (R9 vérifiée par le service).</summary>
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (_currentId == 0)
@@ -187,7 +200,7 @@ namespace HeroAcademy.Presentation
             }
         }
 
-        /// <summary>A NumericUpDown refuses a value outside Minimum..Maximum: we keep it inside.</summary>
+        /// <summary>Un NumericUpDown refuse une valeur hors de Minimum..Maximum : on la garde dedans.</summary>
         private static void SetValue(NumericUpDown numeric, decimal value)
         {
             numeric.Value = Math.Max(numeric.Minimum, Math.Min(numeric.Maximum, value));

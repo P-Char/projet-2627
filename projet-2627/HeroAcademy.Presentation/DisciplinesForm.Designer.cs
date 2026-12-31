@@ -176,11 +176,16 @@
             // 
             // gaugePlanned
             // 
+            gaugePlanned.BackColor = Color.Transparent;
+            gaugePlanned.Caption = "Planned hours";
             gaugePlanned.Font = new Font("Segoe UI", 9.5F);
             gaugePlanned.Location = new Point(21, 34);
+            gaugePlanned.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
+            gaugePlanned.Mode = Presentation.Controls.GaugeMode.Progress;
             gaugePlanned.Name = "gaugePlanned";
             gaugePlanned.Size = new Size(345, 44);
             gaugePlanned.TabIndex = 3;
+            gaugePlanned.Value = new decimal(new int[] { 0, 0, 0, 0 });
             // 
             // btnDelete
             // 

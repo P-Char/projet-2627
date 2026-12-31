@@ -1,17 +1,20 @@
-﻿using HeroAcademy.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Text.Json;
+﻿using System.Text.Json;
+using HeroAcademy.Models;
 
 namespace HeroAcademy.DataAccess;
 
+/// <summary>
+/// Le fichier des entraînements. Hérite de JsonRepository (lecture, écriture sûre, erreur)
+/// et offre les cinq mêmes méthodes que les autres dépôts : GetAll, GetById, Add, Update, Delete.
+/// </summary>
 public class TrainingRepository : JsonRepository
 {
+    /// <summary>Reçoit le chemin du fichier (donné par DataStore).</summary>
     public TrainingRepository(string path) : base(path)
     {
     }
 
+    /// <summary>Tous les éléments du fichier. Fichier vide ou JSON invalide : InvalidDataException, fichier non modifié.</summary>
     public List<Training> GetAll()
     {
         try
@@ -23,10 +26,11 @@ public class TrainingRepository : JsonRepository
         }
         catch (JsonException e)
         {
-            throw InvalidFile(e);
+            throw InvalidFile(e);   // on n'écrase jamais un fichier abîmé
         }
     }
 
+    /// <summary>L'élément qui a cet identifiant, ou null s'il n'existe pas.</summary>
     public Training GetById(int id)
     {
         foreach (var element in GetAll())
@@ -37,6 +41,7 @@ public class TrainingRepository : JsonRepository
         return null;
     }
 
+    /// <summary>Ajoute l'élément et lui donne son identifiant : plus grand identifiant + 1 (1 si la liste est vide).</summary>
     public void Add(Training created)
     {
         var list = GetAll();
@@ -51,6 +56,7 @@ public class TrainingRepository : JsonRepository
         Save(list);
     }
 
+    /// <summary>Remplace l'élément qui a le même identifiant. InvalidOperationException s'il n'existe plus.</summary>
     public void Update(Training updated)
     {
         var list = GetAll();
@@ -66,6 +72,7 @@ public class TrainingRepository : JsonRepository
         throw new InvalidOperationException("Training #" + updated.Id + " does not exist.");
     }
 
+    /// <summary>Supprime l'élément qui a cet identifiant (rien à faire s'il n'existe pas).</summary>
     public void Delete(int id)
     {
         var list = GetAll();
@@ -80,6 +87,7 @@ public class TrainingRepository : JsonRepository
         Save(list);
     }
 
+    /// <summary>Réécrit tout le fichier avec la liste donnée (écriture sûre de JsonRepository).</summary>
     public void Save(List<Training> list)
     {
         WriteFile(JsonSerializer.Serialize(list, Options));
